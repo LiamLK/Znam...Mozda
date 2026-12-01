@@ -4,6 +4,6 @@ INSERT INTO categories (slug, name, description, icon) VALUES
     ('geografija', 'Geografija', 'Države, gradovi i kontinenti.', '🌍'),
     ('povijest', 'Povijest', 'Pitanja o događajima iz prošlosti.', '📚');
 
-INSERT INTO questions (category_id, difficulty, question_text, image_url, option_a, option_b, option_c, option_d, correct_index) VALUES
-    (3, 'easy', 'Koji je glavni grad Hrvatske?', '', 'Split', 'Zagreb', 'Rijeka', 'Osijek', 1),
-    (3, 'easy', 'Koja je najduža rijeka u Europi?', '', 'Dunav', 'Rajna', 'Volga', 'Sava', 2);
+INSERT INTO questions (category_id, difficulty, question_text, option_a, option_b, option_c, option_d, correct_index) VALUES
+    (3, 'easy', 'Koji je glavni grad Hrvatske?', 'Split', 'Zagreb', 'Rijeka', 'Osijek', 1),
+    (3, 'easy', 'Koja je najduža rijeka u Europi?', 'Dunav', 'Rajna', 'Volga', 'Sava', 2);
