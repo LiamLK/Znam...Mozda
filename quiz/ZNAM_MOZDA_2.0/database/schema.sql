@@ -1,6 +1,6 @@
 ﻿CREATE DATABASE IF NOT EXISTS znam_mozda;
 USE znam_mozda;
---comment
+
 CREATE TABLE questions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     category VARCHAR(50) NOT NULL,
