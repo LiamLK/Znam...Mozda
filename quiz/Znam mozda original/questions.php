@@ -6,7 +6,7 @@ header("Content-Type: application/json; charset=utf-8");
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Pragma: no-cache");
 
-function fail($code, $msg) {
+function fail(int $code, string $msg): void {
     http_response_code($code);
     echo json_encode(["error" => $msg], JSON_UNESCAPED_UNICODE);
     exit;
@@ -17,9 +17,9 @@ if (!is_file($dbFile)) {
     fail(500, "Nedostaje datoteka config/db.php (kopiraj config/db.example.php u config/db.php).");
 }
 
-$general = (isset($_GET["mode"]) ? $_GET["mode"] : "") === "general";
-$category = isset($_GET["category"]) ? (string)$_GET["category"] : "";
-$difficulty = isset($_GET["difficulty"]) ? (string)$_GET["difficulty"] : "";
+$general = ($_GET["mode"] ?? "") === "general";
+$category = isset($_GET["category"]) ? trim((string)$_GET["category"]) : "";
+$difficulty = isset($_GET["difficulty"]) ? trim((string)$_GET["difficulty"]) : "";
 
 if (!$general) {
     if (!preg_match('/^[a-z0-9-]{1,50}$/', $category) || !in_array($difficulty, ["easy", "medium", "hard"], true)) {
@@ -29,35 +29,57 @@ if (!$general) {
 
 try {
     require $dbFile;
+    if (!isset($pdo) || !($pdo instanceof PDO)) {
+        fail(500, "Neispravna konfiguracija u config/db.php.");
+    }
+
     if ($general) {
         // Opće znanje: pitanja iz svih kategorija i težina
-        $stmt = $pdo->query("SELECT * FROM questions ORDER BY RAND() LIMIT 100");
+        $stmt = $pdo->query(
+            "SELECT id, question_text, image_url, correct_answer, wrong_1, wrong_2, wrong_3
+             FROM questions
+             ORDER BY RAND()
+             LIMIT 100"
+        );
     } else {
-        // Uvijek najviše 10 nasumičnih pitanja iz odabrane kategorije i težine
-        $stmt = $pdo->prepare("SELECT * FROM questions WHERE category = ? AND difficulty = ? ORDER BY RAND() LIMIT 10");
+        // Najviše 10 nasumičnih pitanja iz odabrane kategorije i težine
+        $stmt = $pdo->prepare(
+            "SELECT id, question_text, image_url, correct_answer, wrong_1, wrong_2, wrong_3
+             FROM questions
+             WHERE category = ? AND difficulty = ?
+             ORDER BY RAND()
+             LIMIT 10"
+        );
         $stmt->execute([$category, $difficulty]);
     }
+
     $out = [];
     foreach ($stmt->fetchAll() as $r) {
         $answers = [
-            ["t" => $r["correct_answer"], "ok" => true],
-            ["t" => $r["wrong_1"], "ok" => false],
-            ["t" => $r["wrong_2"], "ok" => false],
-            ["t" => $r["wrong_3"], "ok" => false],
+            ["t" => (string)$r["correct_answer"], "ok" => true],
+            ["t" => (string)$r["wrong_1"], "ok" => false],
+            ["t" => (string)$r["wrong_2"], "ok" => false],
+            ["t" => (string)$r["wrong_3"], "ok" => false],
         ];
         shuffle($answers);
+
         $correct = 0;
         foreach ($answers as $i => $a) {
-            if ($a["ok"]) { $correct = $i; }
+            if ($a["ok"]) {
+                $correct = $i;
+                break;
+            }
         }
+
         $out[] = [
-            "id" => (int)$r["id"],
-            "question" => $r["question_text"],
-            "image" => (string)$r["image_url"],
-            "answers" => array_column($answers, "t"),
-            "correct" => $correct,
+            "id"       => (int)$r["id"],
+            "question" => (string)$r["question_text"],
+            "image"    => (string)($r["image_url"] ?? ""),
+            "answers"  => array_column($answers, "t"),
+            "correct"  => $correct,
         ];
     }
+
     $json = json_encode($out, JSON_UNESCAPED_UNICODE);
     if ($json === false) {
         fail(500, "Greška pri slanju pitanja (neispravni znakovi u bazi).");
@@ -65,5 +87,5 @@ try {
     echo $json;
 } catch (Throwable $e) {
     error_log("questions.php: " . $e->getMessage());
-    fail(500, "Greška baze podataka. Provjeri config/db.php i jesu li uvezeni schema.sql i pitanja/matematika_easy.sql.");
+    fail(500, "Greška baze podataka. Provjeri config/db.php i je li uvezen database/schema.sql.");
 }
