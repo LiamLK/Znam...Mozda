@@ -1,29 +1,29 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kviz opÄ‡eg znanja</title>
+    <title>Kviz općeg znanja</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body data-mode="general">
 
     <header>
-        <h1>Kviz opÄ‡eg znanja</h1>
-        <p>Odgovori toÄŤno na 25 pitanja. ImaĹˇ 3 Ĺľivota.</p>
+        <h1>Kviz općeg znanja</h1>
+        <p>Odgovori točno na 25 pitanja. Imaš 3 života.</p>
     </header>
 
     <main class="quiz-main">
 
         <p id="load-error" class="load-error" hidden></p>
 
-        <!-- PoÄŤetni ekran -->
+        <!-- Početni ekran -->
         <section id="start-screen" class="quiz-box">
             <h2>Spreman/na za kviz?</h2>
-            <p>ImaĹˇ 3 Ĺľivota. Svaki toÄŤan odgovor donosi 100 bodova, a svaki krivi oduzima jedan Ĺľivot. Pitanja traju dok ne odgovoriĹˇ toÄŤno na njih 25.</p>
-            <button id="start-btn" class="quiz-btn">ZAPOÄŚNI</button>
-            <p><a href="index.html">Vrati se na poÄŤetnu stranicu</a></p>
+            <p>Imaš 3 života. Svaki točan odgovor donosi 100 bodova, a svaki krivi oduzima jedan život. Pitanja traju dok ne odgovoriš točno na njih 25.</p>
+            <button id="start-btn" class="quiz-btn">ZAPOČNI</button>
+            <p><a href="index.html">Vrati se na početnu stranicu</a></p>
         </section>
 
         <!-- Prozor s pitanjem (tekst pitanja i odgovori dolaze iz baze) -->
@@ -51,9 +51,9 @@
 
         <!-- Rezultat -->
         <section id="result-screen" class="quiz-box" hidden>
-            <h2 id="result-title">Kviz je zavrĹˇen!</h2>
+            <h2 id="result-title">Kviz je završen!</h2>
             <p class="score">Osvojio/la si <span id="score"></span> bodova</p>
-            <a class="quiz-btn" href="index.html">Povratak na poÄŤetnu stranicu</a>
+            <a class="quiz-btn" href="index.html">Povratak na početnu stranicu</a>
         </section>
 
     </main>
