@@ -543,3 +543,38 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .feedback.ok { color: #2e8b57; }
 .feedback.bad { color: #c0392b; }
 .load-error { background: #fdecea; color: #922b21; border-radius: 12px; padding: 12px 16px; text-align: center; }
+
+
+/* ===== Izbornik glazbe (gore desno, na svim stranicama) ===== */
+.music { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 1000; font-family: Arial, sans-serif; }
+.music-btn {
+    width: 48px; height: 48px; border-radius: 50%; border: 2px solid #0b2d63; cursor: pointer;
+    background: #f2dc6b; color: #0b2d63; display: flex; align-items: center; justify-content: center; padding: 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); transition: transform 0.15s;
+}
+.music-btn:active { transform: scale(0.92); }
+.music.is-playing .music-btn { animation: musicPulse 1.8s ease-in-out infinite; }
+@keyframes musicPulse { 0%, 100% { box-shadow: 0 3px 10px rgba(0,0,0,.35), 0 0 0 0 rgba(242,220,107,.6); } 50% { box-shadow: 0 3px 10px rgba(0,0,0,.35), 0 0 0 9px rgba(242,220,107,0); } }
+.music-btn:focus-visible, .music-menu button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.music-menu {
+    display: none; position: absolute; top: 100%; right: 0; margin-top: 0; padding-top: 10px; width: 270px; box-sizing: border-box;
+}
+.music-menu > * { position: relative; }
+.music.open .music-menu, .music:focus-within .music-menu:focus-within { display: block; }
+@media (hover: hover) { .music:hover .music-menu { display: block; } }
+.music-menu::before { content: ""; position: absolute; top: 10px; left: 0; right: 0; bottom: 0; background: #fff; border-top: 5px solid #f2dc6b; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 40, 100, 0.3); }
+.music-title { font-weight: bold; color: #0b2d63; padding: 16px 16px 0; }
+.music-now { color: #004aad; font-size: 14px; padding: 4px 16px 0; min-height: 20px; }
+.music-controls { display: flex; gap: 8px; justify-content: center; padding: 10px 16px 0; }
+.music-controls button { width: 42px; height: 42px; border: none; border-radius: 50%; background: #004aad; color: #fff; font-size: 17px; cursor: pointer; transition: transform 0.1s; }
+.music-controls button:active { transform: scale(0.9); background: #0b2d63; }
+.music-controls button.on { background: #f2dc6b; color: #0b2d63; }
+.music-controls button:disabled, .music-vol input:disabled { opacity: 0.5; cursor: default; }
+.music-vol { display: flex; align-items: center; gap: 8px; padding: 10px 16px 0; font-size: 15px; }
+.music-vol input { flex: 1; accent-color: #004aad; }
+.music-list { list-style: none; margin: 8px 0 0; padding: 0 8px 12px; max-height: 190px; overflow-y: auto; }
+.music-list button { width: 100%; text-align: left; border: none; background: transparent; padding: 9px 10px; border-radius: 8px; font-size: 14px; color: #0b2d63; cursor: pointer; font-family: inherit; }
+.music-list button.active { background: #eef2f8; font-weight: bold; }
+.music-list button:active { background: #dfe7f3; }
+@media (hover: hover) { .music-list button:hover { background: #eef2f8; } }
+@media (prefers-reduced-motion: reduce) { .music.is-playing .music-btn { animation: none; } }

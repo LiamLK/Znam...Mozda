@@ -19,3 +19,10 @@ Bez XAMPP-a (samo PHP): u mapi projekta pokreni `php -S localhost:8000`, pa otvo
 - `questions.php` iz 50 pitanja svaki put uzme 10 nasumičnih (`ORDER BY RAND() LIMIT 10`).
 - Točan odgovor miješa se nasumično među A, B, C i D.
 - Na kraju se rezultat sprema u tablicu `quiz_attempts` (`save_attempt.php`).
+
+## Glazba (izbornik gore desno)
+- Ikona note gore desno na svim stranicama otvara izbornik (play/pauza, prethodna/sljedeća, nasumično, glasnoća, popis pjesama). Pjesma i pozicija pamte se između stranica.
+- MP3 datoteke stavi u mapu `glazba/`, a u `glazba/popis.js` upiši jednu pjesmu po retku:
+  `{ naslov: "Naziv u izborniku", datoteka: "glazba/ime-datoteke.mp3" },`
+- Dok je popis prazan, izbornik piše da pjesme stižu uskoro.
+- Kod je u `js/music.js`, a stil na kraju `style.css`.
