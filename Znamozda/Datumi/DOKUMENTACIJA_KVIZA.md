@@ -182,17 +182,6 @@ Svaka stranica ima četiri „ekrana” (`<section>`), a prikazuje se samo jedan
 | Pitanje | `quiz-screen` | napredak, mjerač vremena, pitanje, slika, odgovori A–D |
 | Rezultat | `result-screen` | rezultat i povratak na početnu |
 
-```mermaid
-flowchart LR
-    A[Početni ekran] -->|kategorija| B[Odabir težine]
-    A -->|opće znanje| C
-    B --> C[Dohvat pitanja<br/>questions.php]
-    C --> D[Pitanje]
-    D -->|odgovor ili istek vremena| E[Povratna informacija]
-    E -->|Dalje| D
-    E -->|zadnje pitanje| F[Rezultat]
-    F --> G[save_attempt.php]
-```
 
 ### Korak po korak
 
