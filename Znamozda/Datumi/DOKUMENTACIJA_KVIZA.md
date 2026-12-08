@@ -1,6 +1,6 @@
 # Znam... možda!? – dokumentacija kviza
 
-Web-kviz s pitanjima s višestrukim izborom (A/B/C/D). Pitanja se čuvaju u MySQL/MariaDB bazi, a PHP ih poslužuje kao JSON. Cijelo sučelje i logika kviza napisani su u običnom HTML-u, CSS-u i JavaScriptu (bez frameworka).
+Web-kviz s pitanjima s višestrukim izborom (A/B/C/D). Pitanja se čuvaju u MySQL bazi, a PHP ih poslužuje kao JSON. Cijelo sučelje i logika kviza napisani su u običnom HTML-u, CSS-u i JavaScriptu (bez frameworka).
 
 ## Sadržaj
 
@@ -59,11 +59,10 @@ Znam mozda original/
 └── *.png                   logo i slike za 3D upitnik
 ```
 
-Ostalo u repozitoriju: `Znamozda/` (bilješke tima, dnevnik rada u `Datumi/`) i `.docx` datoteke s temama, pitanjima i obavezama članova tima. To nije dio aplikacije.
 
 ## 3. Pokretanje
 
-Potrebno: PHP i MySQL/MariaDB (npr. XAMPP ili MAMP).
+Potrebno: PHP i MySQLB (XAMPP)
 
 1. Mapu projekta stavi u `htdocs` (npr. `htdocs/znam-mozda/`) i pokreni **Apache** i **MySQL**.
 2. U phpMyAdminu (`http://localhost/phpmyadmin`) na kartici *Uvoz* uvezi redom:
@@ -126,7 +125,7 @@ Parametri:
 Postupak:
 
 1. Provjeri postoji li `config/db.php`; ako ne, vrati grešku 500.
-2. Validira ulaz (osim u `general` modu). Neispravan unos vraća 400.
+2. Provjerava ulaz (osim u `general` modu), neispravan unos vraća 400.
 3. Dohvaća pitanja iz baze preko pripremljenog upita (zaštita od SQL injectiona):
    - kategorija: `WHERE category = ? AND difficulty = ? ORDER BY RAND() LIMIT 10`
    - opće znanje: `ORDER BY RAND() LIMIT 100`
