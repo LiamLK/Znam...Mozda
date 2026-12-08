@@ -62,7 +62,7 @@ Znam mozda original/
 
 ## 3. Pokretanje
 
-Potrebno: PHP i MySQLB (XAMPP)
+Potrebno: PHP i MySQL (XAMPP)
 
 1. Mapu projekta stavi u `htdocs` (npr. `htdocs/znam-mozda/`) i pokreni **Apache** i **MySQL**.
 2. U phpMyAdminu (`http://localhost/phpmyadmin`) na kartici *Uvoz* uvezi redom:
@@ -205,9 +205,9 @@ Svaka stranica ima četiri „ekrana” (`<section>`), a prikazuje se samo jedan
 
 **Kategorija.** Kviz traje koliko je pitanja dohvaćeno (najviše 10). Zaglavlje pokazuje „Pitanje X / Y (težina)”. Svaki točan odgovor daje 1 bod. Na kraju se prikazuje rezultat oblika `score / broj pitanja`, a u bazu se sprema `score` i `total = broj pitanja`.
 
-**Opće znanje.** Zaglavlje pokazuje živote (❤️/🖤), bodove i broj točnih (npr. „Točno: 7/25”). Svaki točan odgovor donosi 100 bodova, svaki netočan (ili istek vremena) oduzima jedan život. Kviz završava kad:
+**Opće znanje.** Zaglavlje pokazuje živote, bodove i broj točnih (npr. „Točno: 7/25”). Svaki točan odgovor donosi 100 bodova, svaki netočan (ili istek vremena) oduzima jedan život. Kviz završava kad:
 
-- igrač skupi 25 točnih odgovora (**pobjeda**, naslov „Pobijedio/la si! 🏆”),
+- igrač skupi 25 točnih odgovora (**pobjeda**, naslov „Pobijedio/la si!”),
 - ostane bez života (**poraz**, „Izgubio/la si!”),
 - ili ponestane pitanja (od 100 dohvaćenih), „Kviz je završen!”.
 
