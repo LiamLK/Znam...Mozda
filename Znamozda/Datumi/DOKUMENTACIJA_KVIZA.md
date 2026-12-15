@@ -282,3 +282,4 @@ Stvari koje su uočene pregledom koda i vrijedi imati na umu:
 - **`ORDER BY RAND()`** je u redu za nekoliko tisuća pitanja, ali postaje sporo na vrlo velikim tablicama.
 - **Spremanje rezultata** nema korisničkih računa: `quiz_attempts` bilježi samo kategoriju, težinu i rezultat, bez imena igrača. Rezultati se u aplikaciji nigdje ne prikazuju (npr. nema ljestvice).
 - **Ideja iz dnevnika rada:** nakon točnog ili krivog odgovora odigrati minigru za dodatne bodove ili spašavanje bodova (još nije implementirano).
+- Uređeno uz pomoć AI-a
