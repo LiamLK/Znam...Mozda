@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kviz općeg znanja</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-mode="general">
+
+    <header>
+        <h1>Kviz općeg znanja</h1>
+        <p>Odgovori točno na 25 pitanja. Imaš 3 života.</p>
+    </header>
+
+    <main class="quiz-main">
+
+        <p id="load-error" class="load-error" hidden></p>
+
+        <!-- Početni ekran -->
+        <section id="start-screen" class="quiz-box">
+            <h2>Spreman/na za kviz?</h2>
+            <p>Imaš 3 života. Svaki točan odgovor donosi 100 bodova, a svaki krivi oduzima jedan život. Pitanja traju dok ne odgovoriš točno na njih 25.</p>
+            <button id="start-btn" class="quiz-btn">ZAPOČNI</button>
+            <p><a href="index.html">Vrati se na početnu stranicu</a></p>
+        </section>
+
+        <!-- Prozor s pitanjem (tekst pitanja i odgovori dolaze iz baze) -->
+        <section id="quiz-screen" class="quiz-box" hidden>
+            <p id="progress" class="progress"></p>
+
+            <div class="timer">
+                <div id="timer-bar" class="timer-bar"></div>
+            </div>
+            <p id="timer-text" class="timer-text"></p>
+
+            <p id="question-text" class="question-text"></p>
+            <img id="question-img" class="question-img" alt="Slika uz pitanje" hidden>
+
+            <div class="answers">
+                <button class="answer" data-index="0"><b>A</b><span></span></button>
+                <button class="answer" data-index="1"><b>B</b><span></span></button>
+                <button class="answer" data-index="2"><b>C</b><span></span></button>
+                <button class="answer" data-index="3"><b>D</b><span></span></button>
+            </div>
+
+            <p id="feedback" class="feedback" hidden></p>
+            <button id="next-btn" class="quiz-btn" hidden>Dalje</button>
+        </section>
+
+        <!-- Rezultat -->
+        <section id="result-screen" class="quiz-box" hidden>
+            <h2 id="result-title">Kviz je završen!</h2>
+            <p class="score">Osvojio/la si <span id="score"></span> bodova</p>
+            <a class="quiz-btn" href="index.html">Povratak na početnu stranicu</a>
+        </section>
+
+    </main>
+
+    <script src="js/quiz.js"></script>
+
+    <script src="glazba/popis.js"></script>
+    <script src="js/music.js"></script>
+</body>
+</html>
