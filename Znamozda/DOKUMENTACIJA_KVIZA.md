@@ -16,7 +16,7 @@ Dobrodošli! Ovaj dokument objašnjava što je projekt, kako ga pokrenuti, kako 
 10. [Na što paziti](#10-na-što-paziti)
 11. [Trenutno stanje i sljedeći koraci](#11-trenutno-stanje-i-sljedeći-koraci)
 12. [Provjera prije predaje izmjena](#12-provjera-prije-predaje-izmjena)
-13. [Što još treba dogovoriti](#13-što-još-treba-dogovoriti)
+
 
 ---
 
@@ -379,16 +379,6 @@ Kasnije, ako tablica pitanja jako naraste, `ORDER BY RAND()` treba zamijeniti br
 - [ ] U konzoli preglednika nema grešaka.
 - [ ] `config/db.php` nije dodan u Git.
 
-## 13. Što još treba dogovoriti
 
-Ovo nije zapisano u dosadašnjoj dokumentaciji. Dopunite:
-
-- Adresa Git repozitorija: _______
-- Način rada s Gitom (grane, pregled izmjena): _______
-- Potrebne verzije PHP-a i MySQL-a: _______
-- Gdje se nalazi `.docx` s 1200 pitanja: _______
-- Tko je za što zadužen i kome se javiti: _______
-
----
 
 *Uređeno uz pomoć AI-a.*
