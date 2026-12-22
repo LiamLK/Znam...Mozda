@@ -39,7 +39,7 @@ Kategorija ima 11: `tehnologija`, `znanost`, `geografija`, `povijest`, `matemati
 
 ## 2. Pokretanje na svom računalu
 
-**Potrebno:** PHP i MySQL (najjednostavnije XAMPP).
+**Potrebno:** PHP i MySQL.
 
 Aplikacija se u projektu nalazi u mapi `quiz/Znam mozda original/`.
 
