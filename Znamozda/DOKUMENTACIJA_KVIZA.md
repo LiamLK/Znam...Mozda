@@ -44,7 +44,7 @@ Kategorija ima 11: `tehnologija`, `znanost`, `geografija`, `povijest`, `matemati
 Aplikacija se u projektu nalazi u mapi `quiz/Znam mozda original/`.
 
 1. Sadržaj te mape kopirajte u `htdocs/znam-mozda/`.
-2. U XAMPP-u pokrenite **Apache** i **MySQL**.
+2. Pokrenite **Apache** i **MySQL**.
 3. Otvorite `http://localhost/phpmyadmin` i na kartici *Uvoz* uvezite **ovim redom**:
    1. `sql/schema.sql`
    2. `pitanja/matematika_easy.sql`
