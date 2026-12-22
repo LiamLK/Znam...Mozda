@@ -1,6 +1,6 @@
 # Znam... možda!? – dokumentacija i vodič za tim
 
-Dobrodošli! Ovaj dokument objašnjava što je projekt, kako ga pokrenuti, kako radi i kako nastaviti raditi na njemu. Čitajte redom: nakon prva tri poglavlja imat ćete kviz pokrenut na svom računalu.
+Dobrodošli! Ovaj dokument objašnjava što je projekt, kako ga pokrenuti, kako radi i kako nastaviti raditi na njemu.
 
 ## Sadržaj
 
